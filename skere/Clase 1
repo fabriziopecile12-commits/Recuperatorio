@@ -1,0 +1,3 @@
+Edad = "22"
+print( "tu edad es: " + Edad )
+# sad colores

@@ -1,0 +1,11 @@
+numero = int(input("Ingresá un número: "))
+
+def factorio(numero):
+    
+    if numero == 0 or numero == 1:
+        return 1
+    
+    return numero * factorio(numero - 1)
+
+
+print(factorio(numero))

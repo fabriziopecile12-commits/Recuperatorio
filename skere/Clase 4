@@ -1,0 +1,18 @@
+# contraseña = ""
+
+# while contraseña != "utn350" and contraseña != "utn100":
+#     contraseña = input("Ingrese la contraseña: ")
+    
+#     if contraseña != "utn350" and contraseña != "utn100":
+#         print("Flasheaste amigo, intenta otra vez.")
+
+# print("Bienvenido a la UTN")
+
+########################################################
+
+
+numero = int(input("Ingrese un número: "))
+
+for i in range(1, 11):
+    resultado = numero * i
+    print(numero, "x", i, "=", resultado)

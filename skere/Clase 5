@@ -1,0 +1,84 @@
+total_bruto = 0
+total_metros = 0
+cantidad_lotes = 0
+
+mezcla = 0
+primera = 0
+generica = 0
+
+menor_algodon = 0
+costo_algodon = 0
+bandera_algodon = False
+
+seguir = "si"
+
+while seguir == "si":
+
+    tipo = input("Tipo de tela (algodon/poliester/mezcla): ")
+    while tipo != "algodon" and tipo != "poliester" and tipo != "mezcla":
+        tipo = input("Error. Ingresar tipo de tela: ")
+
+    metros = int(input("Metros producidos (100 a 5000): "))
+    while metros < 100 or metros > 5000:
+        metros = int(input("Error. Ingresar metros: "))
+
+    costo = float(input("Costo por metro: "))
+    while costo <= 0:
+        costo = float(input("Error. Ingresar costo: "))
+
+    calidad = input("Calidad (primera/generica): ")
+    while calidad != "primera" and calidad != "generica":
+        calidad = input("Error. Ingresar calidad: ")
+
+    bruto = metros * costo
+    total_bruto = total_bruto + bruto
+    total_metros = total_metros + metros
+    cantidad_lotes = cantidad_lotes + 1
+
+    if calidad == "primera":
+        primera = primera + 1
+    else:
+        generica = generica + 1
+
+    if tipo == "mezcla":
+        mezcla = mezcla + 1
+
+    if tipo == "algodon":
+        if bandera_algodon == False or metros < menor_algodon:
+            menor_algodon = metros
+            costo_algodon = costo
+            bandera_algodon = True
+
+    seguir = input("Desea seguir? (si/no): ")
+
+total_final = total_bruto
+
+descuento = primera * 10
+
+promedio = total_bruto / total_metros
+
+if promedio > 50:
+    total_final = total_final + (total_final * 10 / 100)
+
+if total_metros > 30000:
+    total_final = total_final + (total_final * 10 / 100)
+
+print("Total bruto:", total_bruto)
+print("Total final:", total_final)
+
+if bandera_algodon == True:
+    print("Costo por metro del algodón más corto:", costo_algodon)
+else:
+    print("No hubo algodón")
+
+porcentaje = mezcla * 100 / cantidad_lotes
+print("Porcentaje mezcla:", porcentaje, "%")
+
+if primera > generica:
+    print("Hubo más lotes de primera")
+elif generica > primera:
+    print("Hubo más lotes generica")
+else:
+    print("Igual cantidad")
+
+print("Cantidad de lotes primera:", primera)

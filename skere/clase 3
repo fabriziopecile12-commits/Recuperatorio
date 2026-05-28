@@ -1,0 +1,66 @@
+total_bruto = 0
+total_kilos = 0
+suma_precio_kilo = 0
+tipo_mas_caro = ""
+precio_mas_caro = 0
+contador_compras = 0
+Contador_animal = 0
+
+while contador_compras < 10:
+    
+    # Peso
+    peso = float(input("Ingrese peso (10 a 100): "))
+    while peso < 10 or peso > 100:
+        peso = float(input("Pone el peso bien: "))
+    else: print("Joya")
+
+    # Precio por kilo
+    precio_kilo = float(input("Ingrese precio por kilo (>0): "))
+    while precio_kilo <= 0:
+        precio_kilo = float(input("Dale man: "))
+
+    # Tipo
+    tipo = input("Ingrese tipo (vegetal/animal/mezcla): ")
+    if tipo == "animal":
+        Contador_animal = Contador_animal + 1
+    while tipo != "vegetal" and tipo != "animal" and tipo != "mezcla":
+        tipo = input("3 opciones amigo, dale: ")
+    
+    # Mostrar error
+    # Habia puesto el Contador_animal dentro del While, asi que se repetia y reemplazaba ese valor.
+
+
+    # Cálculos
+    total_kilos = total_kilos + peso
+    total_bruto = total_bruto + (peso * precio_kilo)
+    suma_precio_kilo = suma_precio_kilo + precio_kilo
+
+    # Comparar para encontrar el tipo más caro
+    if contador_compras == 0 or precio_kilo > precio_mas_caro:
+        precio_mas_caro = precio_kilo
+        tipo_mas_caro = tipo 
+
+    contador_compras = contador_compras + 1
+
+ # Descuento
+if total_kilos > 300:
+    descuento = total_bruto * 0.25
+elif total_kilos > 100:
+    descuento = total_bruto * 0.15
+else:
+    descuento = 0
+
+total_con_descuento = total_bruto - descuento
+
+
+promedio = suma_precio_kilo / 10
+
+
+
+# Resultados
+print("RESULTADOS")
+print("Total bruto:", total_bruto)
+print("Total con descuento:", total_con_descuento)
+print("Tipo más caro:", tipo_mas_caro)
+print("Promedio precio por kilo:", promedio)
+print("cantidad animal: ", (Contador_animal / 10) * 100, "%") 

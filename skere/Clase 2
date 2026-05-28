@@ -1,0 +1,22 @@
+edad = int(input("Ingresar su edad: "))
+
+ingresos = int(input("Ingresar sus ingresos familiares: "))
+
+materias_aprobadas = int(input("Ingresar materias aprobadas: "))
+
+total_materias = int(input("Ingresar total de materias: "))
+
+promedio = (materias_aprobadas / total_materias) * 10
+
+if promedio >= 8.5 and ingresos < 300000 and edad < 18:
+    print("Beca completa")
+    
+elif ((7 <= promedio < 8.5 and edad < 18) or 
+      (promedio >= 8.5 and ingresos >= 300000)):
+    print("Media beca")
+
+elif ingresos < 200000 and promedio >= 6 and edad < 18:
+    print("Beca con ayuda económica")
+    
+else:
+    print("No recibe beca")
